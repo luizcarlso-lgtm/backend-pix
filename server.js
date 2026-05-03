@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
+
 app.use(cors());
 app.use(express.json());
 
@@ -47,9 +48,13 @@ app.post("/api/criar-pix", async (req, res) => {
 
   const data = await pagamento.json();
   res.json({
-    qr_code: data.point_of_interaction.transaction_data.qr_code,
-    qr_code_base64: data.point_of_interaction.transaction_data.qr_code_base64
-  });
+  id: data.id,
+  payment_id: data.id,
+  transaction_id: data.id,
+  status: data.status,
+  qr_code: data.point_of_interaction.transaction_data.qr_code,
+  copia_cola: data.point_of_interaction.transaction_data.qr_code,
+  qr_code_base64: data.point_of_interaction.transaction_data.qr_code_base64
 });
 
 app.listen(PORT, () => console.log("Servidor rodando na porta " + PORT));
